@@ -8,5 +8,14 @@ resource "azurerm_site_recovery_network_mapping" "site_recovery_network_mappings
   source_recovery_fabric_name = each.value.source_recovery_fabric_name
   target_network_id           = each.value.target_network_id
   target_recovery_fabric_name = each.value.target_recovery_fabric_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 

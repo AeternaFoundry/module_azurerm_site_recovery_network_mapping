@@ -9,6 +9,11 @@ Required:
     - source_recovery_fabric_name
     - target_network_id
     - target_recovery_fabric_name
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -19,6 +24,11 @@ EOT
     source_recovery_fabric_name = string
     target_network_id           = string
     target_recovery_fabric_name = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
